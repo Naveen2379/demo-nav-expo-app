@@ -26,8 +26,14 @@ function TopNavigation() {
         <Link href="/products" asChild>
           <Text style={styles.navLabel}>Products</Text>
         </Link>
-        <Link href="/notifications" asChild>
-          <Text style={styles.navLabel}>Notifications</Text>
+        <Link href="/cart" asChild>
+          <Text style={styles.navLabel}>Cart</Text>
+        </Link>
+        <Link href="/orders" asChild>
+          <Text style={styles.navLabel}>Orders</Text>
+        </Link>
+        <Link href="/account" asChild>
+          <Text style={styles.navLabel}>Account</Text>
         </Link>
       </View>
     </View>
@@ -36,8 +42,7 @@ function TopNavigation() {
 
 export default function RootLayout() {
   const { width } = useWindowDimensions();
-  console.log("Window width:", width);
-  const isMobile = width < 600;
+  const isMobile = width < 1024;
 
   if (!isMobile && isWeb()) {
     return (
@@ -70,17 +75,37 @@ export default function RootLayout() {
           }}
         />
         <Drawer.Screen
-          name="products"
+          name="products/index"
           options={{
             drawerLabel: "Products",
             title: "Products",
           }}
         />
         <Drawer.Screen
-          name="notifications"
+          name="products/[id]"
           options={{
-            drawerLabel: "Notifications",
-            title: "Notifications",
+            drawerItemStyle: { display: "none" },
+          }}
+        />
+        <Drawer.Screen
+          name="cart"
+          options={{
+            drawerLabel: "Cart",
+            title: "Cart",
+          }}
+        />
+        <Drawer.Screen
+          name="orders"
+          options={{
+            drawerLabel: "Orders",
+            title: "Orders",
+          }}
+        />
+        <Drawer.Screen
+          name="account"
+          options={{
+            drawerLabel: "Account",
+            title: "Account",
           }}
         />
       </Drawer>
@@ -101,12 +126,12 @@ const styles = StyleSheet.create({
   navContainer: {
     flexDirection: "row",
     paddingHorizontal: 24,
-    gap: 24,
   },
   navLabel: {
     fontSize: 16,
     color: "#007aff",
     fontWeight: "500",
+    marginRight: 24,
   },
   drawer: {
     width: 250,

@@ -1,2 +1,2 @@
-import NotificationsScreen from '@/components/screens/Notifications';
-export default NotificationsScreen;
+// import NotificationsScreen from '@/components/screens/Notifications';
+// export default NotificationsScreen;
