@@ -15,7 +15,7 @@ export default function HomeScreen() {
         </Link>
       </View>
 
-      <View style={styles.section}>
+      {/* <View style={styles.section}>
         <Text style={styles.sectionTitle}>Featured Categories</Text>
         <View style={styles.categoriesGrid}>
           <View style={styles.categoryCard}>
@@ -35,9 +35,9 @@ export default function HomeScreen() {
             <Text style={styles.categoryName}>Home & Garden</Text>
           </View>
         </View>
-      </View>
+      </View> */}
 
-      <View style={styles.section}>
+      {/* <View style={styles.section}>
         <Text style={styles.sectionTitle}>Why Shop With Us?</Text>
         <View style={styles.featuresList}>
           <View style={styles.featureItem}>
@@ -69,7 +69,7 @@ export default function HomeScreen() {
             </View>
           </View>
         </View>
-      </View>
+      </View> */}
 
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Quick Links</Text>
@@ -82,6 +82,9 @@ export default function HomeScreen() {
           </Link>
           <Link href="/account">
             <Text style={styles.quickLink}>My Account</Text>
+          </Link>
+          <Link href="/cart">
+            <Text style={styles.quickLink}>View Cart</Text>
           </Link>
         </View>
       </View>

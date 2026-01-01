@@ -85,6 +85,7 @@ export default function RootLayout() {
           name="products/[id]"
           options={{
             drawerItemStyle: { display: "none" },
+            title: "Product Details",
           }}
         />
         <Drawer.Screen

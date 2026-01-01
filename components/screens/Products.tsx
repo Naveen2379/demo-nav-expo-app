@@ -13,6 +13,7 @@ import {
   View,
 } from "react-native";
 import useFetch from "../hooks/useFetch";
+import useImageViewer from "../hooks/useImageViewer";
 import ImageWithPlaceholder from "../ImageWithPlaceholder";
 
 type Product = {
@@ -31,8 +32,7 @@ export default function ProductsScreen() {
   const { width } = useWindowDimensions();
   const [page, setPage] = useState(1);
   const pageSize = 5;
-  const [viewerUri, setViewerUri] = useState<string | null>(null);
-  const [viewerVisible, setViewerVisible] = useState(false);
+  const { viewerUri, viewerVisible, openViewer, closeViewer } = useImageViewer();
 
   const numColumns = width < 600 ? 2 : width < 900 ? 3 : 4;
   const horizontalPadding = 32; // left + right padding
@@ -52,18 +52,6 @@ export default function ProductsScreen() {
       setPage((p) => p + 1);
     }
   }, [products.length, visibleProducts.length]);
-
-  const openViewer = useCallback((uri?: string) => {
-    if (uri) {
-      setViewerUri(uri);
-      setViewerVisible(true);
-    }
-  }, []);
-
-  const closeViewer = useCallback(() => {
-    setViewerVisible(false);
-    setViewerUri(null);
-  }, []);
 
   if (loading) {
     return (
@@ -89,32 +77,33 @@ export default function ProductsScreen() {
       {/* <Text style={styles.title}>Products</Text> */}
 
       <FlatList
+        key={`flatlist-${numColumns}`}
         data={visibleProducts}
         keyExtractor={(item) => String(item.id)}
         numColumns={numColumns}
         renderItem={({ item }) => {
           const img = (item as any).image || (item as any).thumbnailUrl;
           return (
-            <Pressable
-              onPress={() => openViewer(img)}
-              accessibilityRole="imagebutton"
-              accessibilityLabel={item.title}
-              android_ripple={{ color: "transparent" }}
-              style={[styles.card, { width: imageSize }]}
-            >
-              <ImageWithPlaceholder
-                uri={img}
-                style={{ width: imageSize, height: imageSize }}
+            <View style={[styles.card, { width: imageSize }]}>
+              <Pressable
+                onPress={() => openViewer(img)}
+                accessibilityRole="imagebutton"
                 accessibilityLabel={item.title}
-              />
-              <Text style={styles.productItem} numberOfLines={2}>
-                {item.title}
-              </Text>
-
+                android_ripple={{ color: "transparent" }}
+              >
+                <ImageWithPlaceholder
+                  uri={img}
+                  style={{ width: imageSize * 0.8, height: imageSize * 0.8 }}
+                  accessibilityLabel={item.title}
+                />
+                <Text style={styles.productItem} numberOfLines={2}>
+                  {item.title}
+                </Text>
+              </Pressable>
               <Link href={`/products/${item.id}` as any} asChild>
                 <Text style={styles.detailsLink}>Details</Text>
               </Link>
-            </Pressable>
+            </View>
           );
         }}
         contentContainerStyle={styles.listContent}
@@ -166,7 +155,7 @@ const styles = StyleSheet.create({
   },
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
   title: { fontSize: 24, marginBottom: 12 },
-  linkText: { color: "#007aff", fontSize: 16 },
+  linkText: { color: "#007aff", fontSize: 16, marginTop: 20 },
   listContent: { paddingHorizontal: 16, paddingBottom: 32 },
   card: {
     marginVertical: 12,
@@ -177,6 +166,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#e0e0e0",
     borderRadius: 12,
+    margin: 10,
   },
   image: {
     borderRadius: 8,
